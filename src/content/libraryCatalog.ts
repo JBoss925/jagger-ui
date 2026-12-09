@@ -12,10 +12,36 @@ export type LibraryEntry = {
   tags: string[];
   repoUrl: string;
   paperHref: string;
-  docsHref: string;
+  docsHref?: string;
 };
 
 export const libraryCatalog: LibraryEntry[] = [
+  {
+    slug: "boss-rush",
+    name: "Boss Rush",
+    title: "Boss Rush: Authoritative 2.5D Cooperative Bullet-Hell Simulation in Godot 4.5",
+    subtitle: "How a player-hosted 1–4 player roguelike achieves 60 Hz >1,200-projectile fairness, 360° rotatable 2.5D depth sorting, MTU-bounded ENet snapshots, and atomic persistence.",
+    abstract: "Boss Rush is a 1–4 player cooperative bullet-hell roguelike in Godot 4.5 and typed GDScript featuring a pure 60 Hz simulation boundary, zero-node pooled projectiles, O(N) 512-bin rotatable 2.5D depth sorting, flat-packed MTU-safe ENet snapshots, domain-separated xoshiro128++ RNG, and SHA-256 verified A/B checkpoints.",
+    authors: ["Jagger Brulato"],
+    date: "2026",
+    categories: ["Game Systems", "Engine Architecture", "Systems"],
+    tags: ["Godot 4.5", "GDScript", "ENet P2P", "Bullet-Hell", "2.5D Rendering", "Deterministic RNG", "Spatial Hashing", "VitePress"],
+    repoUrl: "https://github.com/JBoss925/BossRush",
+    paperHref: papersUrl("/boss-rush"),
+  },
+  {
+    slug: "pipsnet",
+    name: "PipsNet",
+    title: "PipsNet: A 15K-Parameter Constraint-Graph Neural Solver and In-Browser Trainer for NYT Pips",
+    subtitle: "How a zero-dependency recurrent graph neural network learns domino constraint reasoning, trains live in a Web Worker, and cuts backtracking by 16.6× on hard puzzles.",
+    abstract: "PipsNet is a browser-native neuro-symbolic solver and live training lab for NYT Pips built in pure TypeScript Float32 arrays. A 15,408-parameter (~30 KB int16) 4-step recurrent Graph Neural Network trained via analytical BPTT on solution-first procedural puzzles guides an MRV + checkerboard-parity solver, cutting hard-puzzle backtracks by 16.6×.",
+    authors: ["Jagger Brulato"],
+    date: "2026",
+    categories: ["Machine Learning", "Systems", "Research Notes"],
+    tags: ["Graph Neural Networks", "Neuro-Symbolic AI", "TypeScript", "Backpropagation", "Web Workers", "Constraint Satisfaction", "AdamW", "Int16 Quantization"],
+    repoUrl: "https://github.com/JBoss925/PipsNet",
+    paperHref: papersUrl("/pipsnet"),
+  },
   {
     slug: "ojaml",
     name: "OJaml",

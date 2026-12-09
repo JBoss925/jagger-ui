@@ -59,6 +59,16 @@ export const SITE_URLS = {
     "https://jetstream.jaggerbrulato.com",
   ),
   risk: readEnvUrl("VITE_RISK_URL", 5180, "https://risk.jaggerbrulato.com"),
+  pipsnet: readEnvUrl(
+    "VITE_PIPSNET_URL",
+    5186,
+    "https://pipsnet.jaggerbrulato.com",
+  ),
+  bossrushWiki: readEnvUrl(
+    "VITE_BOSSRUSH_WIKI_URL",
+    5187,
+    "https://bossrush-wiki.jaggerbrulato.com",
+  ),
   editor: readEnvUrl(
     "VITE_EDITOR_URL",
     5182,

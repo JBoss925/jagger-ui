@@ -6,6 +6,7 @@ export type EditorialHeaderProps = {
   mode: "papers" | "docs";
   projectName?: string;
   projectSlug?: string;
+  hasDocs?: boolean;
   query?: string;
   onQueryChange?: (query: string) => void;
   onSearchSubmit?: (query: string) => void;
@@ -20,6 +21,7 @@ export default function EditorialHeader({
   mode,
   projectName,
   projectSlug,
+  hasDocs = true,
   query,
   onQueryChange,
   onSearchSubmit,
@@ -116,7 +118,7 @@ export default function EditorialHeader({
             </>
           ) : (
             <a
-              href={projectSlug ? docsUrl(`/${projectSlug}`) : docsUrl()}
+              href={projectSlug && hasDocs ? docsUrl(`/${projectSlug}`) : docsUrl()}
               target={topTarget}
             >
               Docs

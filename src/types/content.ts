@@ -1,4 +1,4 @@
-export type PaperCategory = "Audio DSP" | "Compression" | "Engine Architecture" | "Language Tooling" | "Max for Live" | "Research Notes" | "Simulation" | "Systems";
+export type PaperCategory = "Audio DSP" | "Compression" | "Engine Architecture" | "Game Systems" | "Language Tooling" | "Machine Learning" | "Max for Live" | "Research Notes" | "Simulation" | "Systems";
 export type PaperGraph = {
     kind: "signal-flow";
     title: string;
@@ -100,6 +100,7 @@ export type PaperDocument = {
     categories: PaperCategory[];
     tags: string[];
     repoUrl: string;
+    hasDocs?: boolean;
     previewImage?: string;
     previewAlt: string;
     previewCaption?: string;
