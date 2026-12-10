@@ -4,6 +4,7 @@ import type {
   PaperSectionBlock,
 } from "../../types/content";
 import PaperGraphFigure from "./PaperGraphs";
+import PaperInlineText from "./PaperInlineText";
 import PaperMath from "./PaperMath";
 import WetDryAudioPlayer from "./WetDryAudioPlayer";
 
@@ -30,7 +31,8 @@ export function renderSectionBlock(
             ))}
           </ol>
           <figcaption>
-            <strong>{block.label}.</strong> {block.caption}
+            <strong>{block.label}.</strong>{" "}
+            <PaperInlineText text={block.caption} />
           </figcaption>
         </figure>
       );
@@ -47,12 +49,18 @@ export function renderSectionBlock(
         </p>
       );
     case "paragraph":
-      return <p key={`${block.kind}-${index}`}>{block.text}</p>;
+      return (
+        <p key={`${block.kind}-${index}`}>
+          <PaperInlineText text={block.text} />
+        </p>
+      );
     case "bullets":
       return (
         <ul key={`${block.kind}-${index}`}>
           {block.items.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
+            <li key={bullet}>
+              <PaperInlineText text={bullet} />
+            </li>
           ))}
         </ul>
       );
@@ -66,7 +74,8 @@ export function renderSectionBlock(
             <code>{block.code}</code>
           </pre>
           <figcaption>
-            <strong>{block.label}.</strong> {block.caption}
+            <strong>{block.label}.</strong>{" "}
+            <PaperInlineText text={block.caption} />
           </figcaption>
         </figure>
       );
@@ -78,7 +87,8 @@ export function renderSectionBlock(
         >
           <pre>{block.body}</pre>
           <figcaption>
-            <strong>{block.label}.</strong> {block.caption}
+            <strong>{block.label}.</strong>{" "}
+            <PaperInlineText text={block.caption} />
           </figcaption>
         </figure>
       );
@@ -102,7 +112,8 @@ export function renderSectionBlock(
             <img src={block.image} alt={block.alt} />
           </button>
           <figcaption>
-            <strong>{block.label}.</strong> {block.caption}
+            <strong>{block.label}.</strong>{" "}
+            <PaperInlineText text={block.caption} />
           </figcaption>
         </figure>
       );
@@ -114,7 +125,8 @@ export function renderSectionBlock(
         >
           <PaperMath tex={block.tex} block label={block.label} />
           <figcaption>
-            <strong>{block.label}.</strong> {block.caption}
+            <strong>{block.label}.</strong>{" "}
+            <PaperInlineText text={block.caption} />
           </figcaption>
         </figure>
       );

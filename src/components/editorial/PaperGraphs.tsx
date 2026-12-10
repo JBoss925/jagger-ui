@@ -1,4 +1,5 @@
 import type { PaperGraph } from "../../types/content";
+import PaperInlineText from "./PaperInlineText";
 
 type PaperGraphProps = {
   graph: PaperGraph;
@@ -303,7 +304,8 @@ function PaperGraphFigure({ graph }: PaperGraphProps) {
         {graph.kind === "ojaml-pipeline" ? <OJamlPipelineGraph /> : null}
       </div>
       <figcaption>
-        <strong>{graph.title}.</strong> {graph.description}
+        <strong>{graph.title}.</strong>{" "}
+        <PaperInlineText text={graph.description} />
       </figcaption>
     </figure>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PaperInlineText from "./PaperInlineText";
 
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 3;
@@ -79,7 +80,11 @@ function ImageViewer({ alt, caption, image, onClose }: ImageViewerProps) {
       <div className="paper-image-viewer__bar">
         <div>
           <strong>Image preview</strong>
-          {caption ? <span>{caption}</span> : null}
+          {caption ? (
+            <span>
+              <PaperInlineText text={caption} />
+            </span>
+          ) : null}
         </div>
         <div className="paper-image-viewer__controls" aria-label="Image zoom controls">
           <button type="button" onClick={() => setZoom(zoomOut)} disabled={isMinZoom}>

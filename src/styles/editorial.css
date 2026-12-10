@@ -593,6 +593,47 @@
   font-family: inherit;
 }
 
+.paper-inline-code,
+.paper-inline-math {
+  padding: 0.06em 0.38em;
+  margin: 0 0.06em;
+  border: 1px solid var(--paper-line);
+  border-radius: 3px;
+  background: var(--paper-surface-strong);
+  color: var(--paper-text);
+  line-height: 1.35;
+  vertical-align: baseline;
+}
+
+.paper-inline-code {
+  display: inline;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.84em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+
+.paper-inline-math {
+  display: inline-block;
+  padding: 0.04em 0.4em;
+  font-size: 0.94em;
+  max-width: 100%;
+}
+
+.paper-inline-math .paper-math,
+.paper-inline-math .katex {
+  color: var(--paper-text);
+  font-size: 1em;
+  line-height: 1.25;
+}
+
+.paper-card .paper-inline-code,
+.paper-card .paper-inline-math {
+  font-size: 0.86em;
+  padding: 0.03em 0.32em;
+}
+
 .paper-equation figcaption,
 .paper-figure figcaption,
 .paper-code-example figcaption,
