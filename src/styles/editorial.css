@@ -614,7 +614,7 @@
   display: inline;
   padding: 0 0.06em;
   color: inherit;
-  font-size: 0.98em;
+  font-size: 0.99em;
   line-height: inherit;
 }
 
@@ -663,10 +663,90 @@
   stroke-dasharray: 6 6;
 }
 
+.paper-graph__control-links--accent path {
+  marker-end: url("#paper-arrow-accent");
+}
+
 .paper-graph__node rect {
   rx: 2px;
   fill: var(--paper-surface-strong);
   stroke: var(--paper-line);
+}
+
+.paper-graph__node--accent rect {
+  fill: var(--paper-surface);
+  stroke: var(--paper-accent-strong);
+  stroke-width: 1.75;
+}
+
+.paper-graph__fo {
+  overflow: visible;
+}
+
+.paper-graph__node-html {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  text-align: center;
+  color: var(--paper-text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.paper-graph__node-eyebrow {
+  color: var(--paper-accent-strong);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.paper-graph__node-title {
+  color: var(--paper-text);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.paper-graph__node-sub {
+  color: var(--paper-muted);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.paper-graph__node-sub .paper-inline-math {
+  color: var(--paper-text);
+  font-size: 0.96em;
+}
+
+.paper-graph__node-sub .paper-inline-code {
+  font-size: 0.84em;
+  padding: 0.04em 0.3em;
+}
+
+.paper-graph__edge-html {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--paper-accent-strong);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.paper-graph__edge-html .paper-inline-math {
+  color: var(--paper-accent-strong);
 }
 
 .paper-graph__node text,

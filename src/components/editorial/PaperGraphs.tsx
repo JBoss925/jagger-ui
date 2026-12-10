@@ -291,6 +291,183 @@ function OJamlPipelineGraph() {
   );
 }
 
+function RichGraphNode({
+  x,
+  y,
+  width,
+  height,
+  eyebrow,
+  title,
+  lines = [],
+  accent = false,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  eyebrow?: string;
+  title: string;
+  lines?: string[];
+  accent?: boolean;
+}) {
+  return (
+    <g
+      className={accent ? "paper-graph__node paper-graph__node--accent" : "paper-graph__node"}
+      transform={`translate(${x} ${y})`}
+    >
+      <rect width={width} height={height} />
+      <foreignObject x={0} y={0} width={width} height={height} className="paper-graph__fo">
+        <div className="paper-graph__node-html">
+          {eyebrow ? <span className="paper-graph__node-eyebrow">{eyebrow}</span> : null}
+          <span className="paper-graph__node-title">
+            <PaperInlineText text={title} />
+          </span>
+          {lines.map((line, i) => (
+            <span key={i} className="paper-graph__node-sub">
+              <PaperInlineText text={line} />
+            </span>
+          ))}
+        </div>
+      </foreignObject>
+    </g>
+  );
+}
+
+function RichGraphEdgeLabel({
+  x,
+  y,
+  width,
+  height,
+  text,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  text: string;
+}) {
+  return (
+    <foreignObject x={x} y={y} width={width} height={height} className="paper-graph__fo">
+      <div className="paper-graph__edge-html">
+        <PaperInlineText text={text} />
+      </div>
+    </foreignObject>
+  );
+}
+
+function PipsNetMpnnGraph() {
+  return (
+    <svg
+      viewBox="0 0 880 326"
+      role="img"
+      aria-label="PipsNet multi-relational message flow per recurrent step"
+    >
+      <defs>
+        <marker
+          id="paper-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--paper-muted)" />
+        </marker>
+        <marker
+          id="paper-arrow-accent"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--paper-accent-strong)" />
+        </marker>
+      </defs>
+
+      <g className="paper-graph__links">
+        {/* Same-Region Neighbors -> Cell c */}
+        <path d="M 248 164 C 276 164 280 184 306 184" />
+        {/* Region Siblings -> Cell c */}
+        <path d="M 248 266 C 276 266 280 246 306 246" />
+        {/* Cross-Region Neighbors -> Cell c */}
+        <path d="M 632 164 C 604 164 600 184 574 184" />
+      </g>
+
+      <g className="paper-graph__control-links paper-graph__control-links--accent">
+        {/* Global Unplaced Pool -> Cell c */}
+        <path d="M 440 84 L 440 132" />
+        {/* Self + Static Input Skip -> Cell c */}
+        <path d="M 632 266 C 604 266 600 246 574 246" />
+      </g>
+
+      <RichGraphNode
+        x={250}
+        y={14}
+        width={380}
+        height={70}
+        title="Global Unplaced Pool"
+        lines={["$g^{(t)} = \\operatorname{mean}_{c \\in U}\\, h_c^{(t)}$"]}
+      />
+
+      <RichGraphNode
+        x={16}
+        y={124}
+        width={232}
+        height={80}
+        title="Same-Region Neighbors"
+        lines={["$\\tfrac{1}{4}\\sum_{k \\in \\mathcal{N}_s(c)} W_{\\text{gs}}\\,h_k^{(t)}$"]}
+      />
+
+      <RichGraphNode
+        x={16}
+        y={226}
+        width={232}
+        height={80}
+        title="Region Hyperedge Siblings"
+        lines={["$\\tfrac{1}{4}\\sum_{j \\in \\mathcal{R}(c)\\setminus\\{c\\}} W_{\\text{reg}}\\,h_j^{(t)}$"]}
+      />
+
+      <RichGraphNode
+        x={310}
+        y={136}
+        width={260}
+        height={160}
+        eyebrow="Weight-Tied Step"
+        title="Cell $c$ · Minimal GRU"
+        lines={[
+          "Aggregate 6 channels $\\rightarrow a_c^{(t)}$",
+          "Gate $z_c^{(t)}$, candidate $\\tilde{h}_c^{(t)}$",
+          "State update $h_c^{(t)} \\mapsto h_c^{(t+1)}$",
+        ]}
+        accent
+      />
+
+      <RichGraphNode
+        x={632}
+        y={124}
+        width={232}
+        height={80}
+        title="Cross-Region Neighbors"
+        lines={["$\\tfrac{1}{4}\\sum_{k \\in \\mathcal{N}_d(c)} W_{\\text{gd}}\\,h_k^{(t)}$"]}
+      />
+
+      <RichGraphNode
+        x={632}
+        y={226}
+        width={232}
+        height={80}
+        title="Self + Static Input Skip"
+        lines={["$W_{\\text{self}}\\,h_c^{(t)} + W_{x0}\\,h_c^{(0)}$"]}
+      />
+
+      <RichGraphEdgeLabel x={448} y={96} width={54} height={26} text={"$W_{\\text{glob}}$"} />
+    </svg>
+  );
+}
+
 function PaperGraphFigure({ graph }: PaperGraphProps) {
   return (
     <figure className="paper-figure">
@@ -302,6 +479,7 @@ function PaperGraphFigure({ graph }: PaperGraphProps) {
         {graph.kind === "liveboard-fanout" ? <LiveBoardFanoutGraph /> : null}
         {graph.kind === "liveboard-recovery" ? <LiveBoardRecoveryGraph /> : null}
         {graph.kind === "ojaml-pipeline" ? <OJamlPipelineGraph /> : null}
+        {graph.kind === "pipsnet-mpnn" ? <PipsNetMpnnGraph /> : null}
       </div>
       <figcaption>
         <strong>{graph.title}.</strong>{" "}

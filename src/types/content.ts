@@ -27,6 +27,10 @@ export type PaperGraph = {
     kind: "ojaml-pipeline";
     title: string;
     description: string;
+} | {
+    kind: "pipsnet-mpnn";
+    title: string;
+    description: string;
 };
 export type PaperAudioSample = {
     label: string;
