@@ -614,14 +614,16 @@
   display: inline;
   padding: 0 0.06em;
   color: inherit;
-  font-size: 0.99em;
   line-height: inherit;
 }
 
-.paper-inline-math .paper-math,
+.paper-inline-math .paper-math {
+  color: inherit;
+}
+
 .paper-inline-math .katex {
   color: inherit;
-  font-size: 1em;
+  font-size: 1.12em;
   line-height: 1;
 }
 
