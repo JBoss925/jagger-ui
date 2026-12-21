@@ -468,6 +468,130 @@ function PipsNetMpnnGraph() {
   );
 }
 
+function NflVerificationPipelineGraph() {
+  return (
+    <svg
+      viewBox="0 0 900 326"
+      role="img"
+      aria-label="2026 NFL Rulebook Lean 4 formalization and adversarial verification architecture"
+    >
+      <defs>
+        <marker
+          id="paper-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--paper-muted)" />
+        </marker>
+        <marker
+          id="paper-arrow-accent"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--paper-accent-strong)" />
+        </marker>
+      </defs>
+
+      <g className="paper-graph__links">
+        {/* Source PDF -> Core Domain */}
+        <path d="M 224 72 C 254 72 254 114 286 114" />
+        {/* Core Domain -> 19 Rule Modules */}
+        <path d="M 224 216 C 254 216 254 176 286 176" />
+        {/* Lean Kernel -> CrossRuleInvariants */}
+        <path d="M 556 108 C 594 108 594 56 632 56" />
+        {/* Lean Kernel -> Contradictions */}
+        <path d="M 556 146 L 632 146" />
+        {/* Lean Kernel -> PenaltySummaryAudit */}
+        <path d="M 556 184 C 594 184 594 236 632 236" />
+      </g>
+
+      <g className="paper-graph__control-links paper-graph__control-links--accent">
+        {/* Adversarial Audit -> Kernel */}
+        <path d="M 421 264 L 421 214" />
+      </g>
+
+      <RichGraphNode
+        x={14}
+        y={24}
+        width={210}
+        height={96}
+        eyebrow="Source Corpus"
+        title="2026 NFL PDF"
+        lines={["91 pp. · 63,414 words", "SHA-256 verified"]}
+      />
+
+      <RichGraphNode
+        x={14}
+        y={168}
+        width={210}
+        height={96}
+        eyebrow="Core Ontology"
+        title="`Core/*` + `Rule01..19`"
+        lines={["116 Sections · 348 Articles", "1,182 decls · 18,389 LOC"]}
+      />
+
+      <RichGraphNode
+        x={286}
+        y={78}
+        width={270}
+        height={136}
+        eyebrow="Pure Lean 4.37.1 Kernel"
+        title="59/59 Lake Build Jobs"
+        lines={[
+          "571 machine-checked theorems",
+          "`0 sorry` · `0 axiom` · `0 admit`",
+          "`autoImplicit = false`",
+        ]}
+        accent
+      />
+
+      <RichGraphNode
+        x={286}
+        y={264}
+        width={270}
+        height={52}
+        title="Devil's Advocate Trial"
+        lines={["Prunes false positives & `lex specialis`"]}
+      />
+
+      <RichGraphNode
+        x={632}
+        y={16}
+        width={254}
+        height={80}
+        title="Positive Invariants (8)"
+        lines={["Score reachability, 3D posts, OT"]}
+      />
+
+      <RichGraphNode
+        x={632}
+        y={106}
+        width={254}
+        height={80}
+        title="Rulebook Defects (32)"
+        lines={["13 Tier-1 · 12 Tier-2 · 7 Tier-3"]}
+      />
+
+      <RichGraphNode
+        x={632}
+        y={196}
+        width={254}
+        height={80}
+        title="Back-Matter Audit (39)"
+        lines={["34 Summary + 5 PDF Index bugs"]}
+      />
+    </svg>
+  );
+}
+
 function PaperGraphFigure({ graph }: PaperGraphProps) {
   return (
     <figure className="paper-figure">
@@ -480,6 +604,7 @@ function PaperGraphFigure({ graph }: PaperGraphProps) {
         {graph.kind === "liveboard-recovery" ? <LiveBoardRecoveryGraph /> : null}
         {graph.kind === "ojaml-pipeline" ? <OJamlPipelineGraph /> : null}
         {graph.kind === "pipsnet-mpnn" ? <PipsNetMpnnGraph /> : null}
+        {graph.kind === "nfl-verification-pipeline" ? <NflVerificationPipelineGraph /> : null}
       </div>
       <figcaption>
         <strong>{graph.title}.</strong>{" "}

@@ -1,4 +1,4 @@
-export type PaperCategory = "Audio DSP" | "Compression" | "Engine Architecture" | "Game Systems" | "Language Tooling" | "Machine Learning" | "Max for Live" | "Research Notes" | "Simulation" | "Systems";
+export type PaperCategory = "Audio DSP" | "Compression" | "Engine Architecture" | "Formal Verification" | "Game Systems" | "Language Tooling" | "Machine Learning" | "Max for Live" | "Research Notes" | "Simulation" | "Systems";
 export type PaperGraph = {
     kind: "signal-flow";
     title: string;
@@ -29,6 +29,10 @@ export type PaperGraph = {
     description: string;
 } | {
     kind: "pipsnet-mpnn";
+    title: string;
+    description: string;
+} | {
+    kind: "nfl-verification-pipeline";
     title: string;
     description: string;
 };

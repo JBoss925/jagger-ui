@@ -17,6 +17,19 @@ export type LibraryEntry = {
 
 export const libraryCatalog: LibraryEntry[] = [
   {
+    slug: "nfl-rulebook-verification",
+    name: "NFL Rulebook Verification",
+    title: "Formal Verification of the 2026 NFL Rulebook in Lean 4",
+    subtitle: "How encoding all 19 Rules, 116 Sections, and 348 Articles in pure Lean 4 proves core game soundness while exposing 32 rulebook defects and 39 back-matter errors.",
+    abstract: "A complete machine-checked formalization and adversarial Devil's Advocate audit of the 91-page 2026 Official Playing Rules of the National Football League in pure Lean 4.37.1 (18,389 lines, 1,182 declarations, 571 theorems, 59/59 Lake build jobs, 0 sorry, 0 axiom). Proves 8 positive cross-rule invariants—including exact NFL score reachability and 3D solid-steel goalpost equivalence—while isolating 13 direct contradictions, 12 real bugs (including a 2026 Rule 6-1-5 touchback non-monotonicity), 7 structural paradoxes, 34 Penalty Summary errors, and a published PDF Index truncated at letter U.",
+    authors: ["Jagger Brulato"],
+    date: "2026",
+    categories: ["Formal Verification", "Language Tooling", "Research Notes"],
+    tags: ["Lean 4", "Formal Verification", "Dependent Types", "Theorem Proving", "NFL Rulebook", "Domain Modeling", "Adversarial Audit", "Invariant Proofs"],
+    repoUrl: "https://github.com/JBoss925/nfl-rulebook-verification",
+    paperHref: papersUrl("/nfl-rulebook-verification"),
+  },
+  {
     slug: "boss-rush",
     name: "Boss Rush",
     title: "Boss Rush: Authoritative 2.5D Cooperative Bullet-Hell Simulation in Godot 4.5",

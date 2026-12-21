@@ -69,6 +69,11 @@ export const SITE_URLS = {
     5187,
     "https://bossrush-wiki.jaggerbrulato.com",
   ),
+  nflRulebookVerification: readEnvUrl(
+    "VITE_NFL_RULEBOOK_VERIFICATION_URL",
+    5188,
+    "https://nfl-rulebook-verification.jaggerbrulato.com",
+  ),
   editor: readEnvUrl(
     "VITE_EDITOR_URL",
     5182,
