@@ -17,6 +17,19 @@ export type LibraryEntry = {
 
 export const libraryCatalog: LibraryEntry[] = [
   {
+    slug: "erdos-558",
+    name: "Erdős Problem #558",
+    title: "Erdős Problem #558 in Lean 4: Multicolor Bipartite Ramsey Numbers and Symmetric Generalized Hadamard Records",
+    subtitle: "A zero-sorry Lean 4 formalization of DeepMind's Erdős #558 specification, unified spectral trace obstructions, tight algebraic asymptotics, and three new coprime-regime Symmetric Generalized Hadamard frontier records.",
+    abstract: "A zero-sorry, zero-native_decide Lean 4.35.0 and Mathlib formalization (13 modules, 6,593 lines, 271 theorems, strictly standard axioms) of multicolor bipartite Ramsey numbers R_k(K_{s,t}) matching Google DeepMind's FormalConjectures/ErdosProblems/558.lean specification. Proves exact infinite families (Burr–Roberts multicolor star theorem), exact small values via Turán decoupling, a unified spectral trace obstruction yielding R_k(C_4) ≤ k² + k + 1 and 7 frontier upper bounds, tight C_4 / K_{2,t} / K_{3,3} algebraic asymptotics, and three new coprime-regime Symmetric Generalized Hadamard frontier records: R_3(K_{2,5}) ∈ [37, 40], R_4(K_{2,4}) ∈ [49, 53], and R_5(K_{2,3}) ∈ [51, 56].",
+    authors: ["Jagger Brulato"],
+    date: "2026",
+    categories: ["Formal Verification", "Research Notes", "Systems"],
+    tags: ["Lean 4", "Mathlib", "Ramsey Theory", "Erdős Problems", "Extremal Graph Theory", "Spectral Graph Theory", "Generalized Hadamard", "Formal Verification"],
+    repoUrl: "https://github.com/JBoss925/erdos-558",
+    paperHref: papersUrl("/erdos-558"),
+  },
+  {
     slug: "nfl-rulebook-verification",
     name: "NFL Rulebook Verification",
     title: "Formal Verification of the 2026 NFL Rulebook in Lean 4",
