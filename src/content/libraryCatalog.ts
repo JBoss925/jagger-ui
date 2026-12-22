@@ -17,6 +17,19 @@ export type LibraryEntry = {
 
 export const libraryCatalog: LibraryEntry[] = [
   {
+    slug: "erdos-273",
+    name: "Erdős Problem #273",
+    title: "Erdős Problem #273 in Lean 4: Verified System O Covering Breakthrough and Parity Conservation",
+    subtitle: "A zero-sorry Lean 4 formalization of DeepMind's Erdős #273 specification, a kernel-verified 432-congruence System O covering breakthrough, a 433-congruence no-p=5 covering theorem, and exact BBMST parity-conservation theory.",
+    abstract: "A zero-sorry, zero-native_decide Lean 4.35.0 and Mathlib formalization (4 modules, 4,580 lines, 153 theorems, strictly standard axioms) targeting Google DeepMind's verbatim FormalConjectures/ErdosProblems/273.lean specification on covering systems with distinct moduli p − 1 (p ≥ 5 prime). Proves the Even/Odd Split Theorem, builds an inductive CoverTree + GMP powMod Pratt primality kernel verifier that checks 15.4 billion residues in 52 seconds, formally verifies a complete 432-congruence 17-smooth solution of the harder half System O (lcm = 15,437,822,400, max p = 121,080,961, 1,880-node CoverTree) plus a 433-congruence covering system strictly avoiding p = 5, and establishes BBMST distortion feasibility, the Mod-r Forbidden Residue Law, the P⁺(q) Zero-Cross-Term Partition, and the exact Parity Conservation Law S_O + ½ S_E ≤ S_all(P) governing the remaining open joint problem.",
+    authors: ["Jagger Brulato"],
+    date: "2026",
+    categories: ["Formal Verification", "Research Notes", "Systems"],
+    tags: ["Lean 4", "Mathlib", "Number Theory", "Covering Systems", "Erdős Problems", "Pratt Certificates", "BBMST Distortion", "Formal Verification"],
+    repoUrl: "https://github.com/JBoss925/erdos-problems/tree/main/273",
+    paperHref: papersUrl("/erdos-273"),
+  },
+  {
     slug: "erdos-558",
     name: "Erdős Problem #558",
     title: "Erdős Problem #558 in Lean 4: Multicolor Bipartite Ramsey Numbers and Symmetric Generalized Hadamard Records",
