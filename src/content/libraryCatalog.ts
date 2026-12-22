@@ -26,7 +26,7 @@ export const libraryCatalog: LibraryEntry[] = [
     date: "2026",
     categories: ["Formal Verification", "Research Notes", "Systems"],
     tags: ["Lean 4", "Mathlib", "Ramsey Theory", "Erdős Problems", "Extremal Graph Theory", "Spectral Graph Theory", "Generalized Hadamard", "Formal Verification"],
-    repoUrl: "https://github.com/JBoss925/erdos-558",
+    repoUrl: "https://github.com/JBoss925/erdos-problems/tree/main/558",
     paperHref: papersUrl("/erdos-558"),
   },
   {
