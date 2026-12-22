@@ -17,6 +17,19 @@ export type LibraryEntry = {
 
 export const libraryCatalog: LibraryEntry[] = [
   {
+    slug: "erdos-195",
+    name: "Erdős Problem #195",
+    title: "Erdős Problem #195 in Lean 4: Continuous Adenwalla Resolution, Mixed-Radix Dichotomy, Ambient-Halo CEGAR, and a 102-Node Langlands Campaign",
+    subtitle: "A 14-module, 14,309-line zero-sorry Lean 4 formalization and 102-node Living Knowledge Graph resolving Continuous Erdős #195 (3 ≤ k_cont^{a.e.} ≤ 4) and all mixed-radix maps (k = 4), proving C < 15/7 bounded-ratio impossibility in 7 lines, and certifying limsup T_f(r)/r ≥ 3.4708 in exact ℚ.",
+    abstract: "Erdős Problem #195 asks for the largest integer k such that every bijection f : ℕ ≃ ℤ contains a monotone k-term arithmetic progression; full discrete #195 remains open at k ∈ {3, 4}. We present a self-contained, zero-sorry, zero-native_decide Lean 4.35.0 and Mathlib formalization (14 submodules + root Erdos195.lean, 14,309 lines, 351 public / 416 total theorems, 451/451 public declarations strictly on [propext, Classical.choice, Quot.sound], 2,874 Lake jobs) paired with a 102-node, 491-edge, 12-domain Living Knowledge Graph (76.78% cross-domain bridges). Establishes the exact continuous counterpart of Adenwalla (2022) via h(x) = x ⊕ ⅓ (base-4 (1,0,3,2)) on staggered polarity shells (R = 4, s = 2), proving 3 ≤ k_cont^{a.e.}([0, ∞) → ℝ) ≤ 4 and refuting k_cont = ∞; proves the 10-line Universal Mixed-Radix & Tree Automorphism 4-AP Theorem (k_cont^{mixed-radix}([0, 1)) = 4); uncovers the Archimedean vs. Non-Archimedean dichotomy and 5-way spectral unification on (1,0,3,2); gives a zero-branching 7-line refutation of BoundedRatio f C K for all C < 15/7 on ℤ plus Joint (2,3)-scale rigidity (x ≺ −4x); proves the Forced-Precedence Digraph D^(∞) hierarchy with sound Ambient-Halo CEGAR slashing extinction radii by 16%–29% (DRAT-certified through c = 3.75, solver UNSAT through c = 4.25); formally verifies Márquez's full iff equivalence, static Ho deadlocks, and ω* + ω λ = 2 (N_crit = 51); and builds a zero-float exact rational (ℚ) 40-row prefix flag-algebra dual certificate proving limsup T_f(r)/r ≥ 3.4708023376.",
+    authors: ["Jagger Brulato"],
+    date: "2026",
+    categories: ["Formal Verification", "Research Notes", "Systems"],
+    tags: ["Lean 4", "Mathlib", "Additive Combinatorics", "Arithmetic Progressions", "Erdős Problems", "Continuous Dynamics", "Flag Algebras", "Formal Verification"],
+    repoUrl: "https://github.com/JBoss925/erdos-problems/tree/main/195",
+    paperHref: papersUrl("/erdos-195"),
+  },
+  {
     slug: "erdos-273",
     name: "Erdős Problem #273",
     title: "Erdős Problem #273 in Lean 4: Compact System O Record, Formalized BBMST Distortion, and World-Record Obstructions",
