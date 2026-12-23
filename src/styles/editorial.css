@@ -1,5 +1,6 @@
 .papers-page {
   min-height: 100vh;
+  overflow-x: clip;
   --paper-bg: #0b0b0c;
   --paper-surface: #151515;
   --paper-surface-strong: #1d1d1d;
@@ -347,12 +348,22 @@
 
 .paper-document {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 34px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.paper-document > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .paper-title-block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 15px;
+  min-width: 0;
   border-bottom: 2px solid var(--paper-line);
   padding-bottom: 28px;
 }
@@ -529,14 +540,24 @@
 
 .paper-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 42px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .paper-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
   scroll-margin-top: 104px;
+}
+
+.paper-section > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .paper-section p,
@@ -556,7 +577,11 @@
 .paper-diagram {
   margin: 10px 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 18px;
   background: var(--paper-surface);
   border: 1px solid var(--paper-line);
@@ -565,7 +590,9 @@
 
 .paper-math--block {
   display: block;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 4px 0;
   color: var(--paper-text);
 }
@@ -573,7 +600,9 @@
 .paper-code-example pre,
 .paper-diagram pre {
   margin: 0;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 14px;
   border: 1px solid var(--paper-line);
   border-radius: 2px;
@@ -1082,11 +1111,11 @@
 
 @media (max-width: 860px) {
   .paper-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .papers-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .papers-header__tools {
